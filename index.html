@@ -1,0 +1,2823 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PixelCraft — Website UMKM yang Bikin Pelanggan Tertarik</title>
+  <meta name="description" content="PixelCraft – Jasa Pembuatan Website Modern untuk UMKM, Pelajar & Bisnis Kecil Indonesia. Launch dalam 3 hari, harga mulai 150rb, support 24/7."/>
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="PixelCraft — Website UMKM yang Bikin Pelanggan Tertarik"/>
+  <meta property="og:description" content="Jasa pembuatan website modern untuk UMKM dan pelajar Indonesia. Harga mulai 150rb, pengerjaan cepat, kualitas premium."/>
+  <meta property="og:image" content="https://pixelcraft.id/og-image.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:locale" content="id_ID"/>
+  <meta property="og:type" content="website"/>
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "PixelCraft",
+    "description": "Jasa pembuatan website modern untuk UMKM dan pelajar Indonesia",
+    "url": "https://pixelcraft.id",
+    "telephone": "+62-831-5964-4064",
+    "priceRange": "Rp 150.000 - Rp 750.000",
+    "address": { "@type": "PostalAddress", "addressCountry": "ID" },
+    "serviceType": ["Web Development", "UI Design", "Coding Assistance"]
+  }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com"/>
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <!-- AOS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"/>
+
+  <style>
+    /* =====================================================
+       DESIGN TOKENS & RESET
+    ===================================================== */
+    :root {
+      --bg-base:      #08080f;
+      --bg-card:      rgba(255,255,255,0.04);
+      --bg-card-hover:rgba(255,255,255,0.08);
+      --border:       rgba(255,255,255,0.08);
+      --border-glow:  rgba(0,212,255,0.35);
+
+      --cyan:   #00d4ff;
+      --purple: #8b5cf6;
+      --pink:   #ec4899;
+      --white:  #f0f4ff;
+      --muted:  #9ca3af; /* A11Y fix: improved contrast ratio from #7a8096 */
+
+      /* Gradient System */
+      --grad-main:      linear-gradient(135deg, var(--cyan), var(--purple));
+      --grad-primary:   linear-gradient(135deg, var(--cyan), var(--purple));
+      --grad-secondary: linear-gradient(135deg, var(--purple), var(--pink));
+      --grad-accent:    linear-gradient(135deg, var(--pink), #f59e0b);
+      --grad-card:      linear-gradient(135deg, rgba(0,212,255,.08), rgba(139,92,246,.06));
+
+      /* Spacing Scale */
+      --space-xs: 0.5rem;
+      --space-sm: 1rem;
+      --space-md: 2rem;
+      --space-lg: 4rem;
+      --space-xl: 6rem;
+
+      /* Typography Scale */
+      --text-hero: clamp(2.5rem, 5vw, 4rem);
+      --text-h1:   clamp(1.8rem, 3vw, 2.5rem);
+      --text-h2:   clamp(1.4rem, 2.5vw, 2rem);
+
+      --font-head: 'Syne', sans-serif;
+      --font-body: 'Outfit', sans-serif;
+
+      --radius:  16px;
+      --radius-lg: 24px;
+      --transition: .3s cubic-bezier(.4,0,.2,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-base);
+      color: var(--white);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* =====================================================
+       LOADING SCREEN
+    ===================================================== */
+    #loader {
+      position: fixed; inset: 0;
+      background: var(--bg-base);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      z-index: 9999;
+      transition: opacity .6s ease, visibility .6s ease;
+    }
+    #loader.hide { opacity: 0; visibility: hidden; }
+
+    .loader-logo {
+      font-family: var(--font-head);
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      font-weight: 800;
+      background: var(--grad-main);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 2rem;
+      animation: pulseLogo 1.5s ease-in-out infinite;
+    }
+    @keyframes pulseLogo {
+      0%,100% { filter: drop-shadow(0 0 12px rgba(0,212,255,.4)); }
+      50%      { filter: drop-shadow(0 0 28px rgba(0,212,255,.8)); }
+    }
+
+    .loader-bar-wrap {
+      width: 240px; height: 3px;
+      background: rgba(255,255,255,.08);
+      border-radius: 99px; overflow: hidden;
+      margin-bottom: 1.2rem;
+    }
+    .loader-bar {
+      height: 100%; width: 0;
+      background: var(--grad-main);
+      border-radius: 99px;
+      animation: fillBar 2.4s ease forwards;
+    }
+    @keyframes fillBar { to { width: 100%; } }
+
+    .loader-text {
+      font-size: .85rem; color: var(--muted);
+      letter-spacing: .12em; text-transform: uppercase;
+      animation: fadeText 2.4s ease;
+    }
+    @keyframes fadeText {
+      0%,60% { opacity: 1; }
+      100%    { opacity: 0; }
+    }
+
+    .loader-dots span {
+      display: inline-block; width: 6px; height: 6px;
+      background: var(--cyan); border-radius: 50%;
+      margin: 0 3px;
+      animation: dotBounce .9s ease-in-out infinite;
+    }
+    .loader-dots span:nth-child(2) { animation-delay: .15s; }
+    .loader-dots span:nth-child(3) { animation-delay: .3s; }
+    @keyframes dotBounce {
+      0%,100% { transform: translateY(0); opacity: .4; }
+      50%      { transform: translateY(-8px); opacity: 1; }
+    }
+
+    /* =====================================================
+       SCROLLBAR
+    ===================================================== */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg-base); }
+    ::-webkit-scrollbar-thumb { background: var(--purple); border-radius: 99px; }
+
+    /* =====================================================
+       NOISE OVERLAY
+    ===================================================== */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      opacity: .025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 200px;
+    }
+
+    /* =====================================================
+       GRID BACKGROUND
+    ===================================================== */
+    .grid-bg {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(0,212,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,212,255,.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 40%, transparent 100%);
+    }
+
+    /* =====================================================
+       CURSOR GLOW
+    ===================================================== */
+    #cursor-glow {
+      position: fixed; pointer-events: none; z-index: 9998;
+      width: 350px; height: 350px;
+      background: radial-gradient(circle, rgba(0,212,255,.07) 0%, transparent 70%);
+      transform: translate(-50%,-50%);
+      transition: opacity .3s;
+    }
+
+    /* =====================================================
+       NAVBAR
+    ===================================================== */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1.1rem 0;
+      transition: background var(--transition), backdrop-filter var(--transition), box-shadow var(--transition);
+    }
+    #navbar.scrolled {
+      background: rgba(8,8,15,.85);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto;
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: var(--font-head);
+      font-size: 1.4rem; font-weight: 800;
+      background: var(--grad-main);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none;
+      letter-spacing: -.02em;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 2.2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: .88rem; font-weight: 500;
+      color: var(--muted); text-decoration: none;
+      letter-spacing: .04em; text-transform: uppercase;
+      transition: color var(--transition);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1.5px;
+      background: var(--grad-main);
+      transition: width var(--transition);
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      padding: .55rem 1.4rem;
+      background: var(--grad-main);
+      border-radius: 99px;
+      font-size: .85rem; font-weight: 600;
+      color: #fff !important;
+      text-decoration: none;
+      transition: box-shadow var(--transition), transform var(--transition);
+    }
+    .nav-cta:hover {
+      box-shadow: 0 0 22px rgba(0,212,255,.5);
+      transform: translateY(-2px);
+    }
+    .nav-cta::after { display: none !important; }
+
+    /* Hamburger */
+    .nav-burger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 4px;
+    }
+    .nav-burger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--white); border-radius: 99px;
+      transition: transform var(--transition), opacity var(--transition);
+    }
+    .nav-burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-burger.open span:nth-child(2) { opacity: 0; }
+    .nav-burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile nav */
+    .nav-mobile {
+      position: fixed; inset: 0; top: 0; z-index: 99;
+      background: rgba(8,8,15,.97);
+      backdrop-filter: blur(20px);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 2rem;
+      opacity: 0; visibility: hidden;
+      transition: opacity var(--transition), visibility var(--transition);
+    }
+    .nav-mobile.open { opacity: 1; visibility: visible; }
+    .nav-mobile a {
+      font-family: var(--font-head);
+      font-size: clamp(1.8rem, 6vw, 2.4rem);
+      font-weight: 700; color: var(--white); text-decoration: none;
+      transition: color var(--transition);
+    }
+    .nav-mobile a:hover { color: var(--cyan); }
+
+    /* =====================================================
+       SECTIONS UTILITY
+    ===================================================== */
+    section { position: relative; overflow: hidden; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+    .section-label {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-size: .75rem; font-weight: 600; letter-spacing: .18em;
+      text-transform: uppercase; color: var(--cyan);
+      margin-bottom: 1rem;
+    }
+    .section-label::before {
+      content: ''; width: 22px; height: 1.5px;
+      background: var(--cyan);
+    }
+
+    .section-title {
+      font-family: var(--font-head);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800; line-height: 1.15;
+      letter-spacing: -.03em;
+    }
+
+    .grad-text {
+      background: var(--grad-main);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* =====================================================
+       BUTTONS
+    ===================================================== */
+    .btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .8rem 1.9rem; border-radius: 99px;
+      font-family: var(--font-body); font-size: .9rem; font-weight: 600;
+      text-decoration: none; border: none; cursor: pointer;
+      position: relative; overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .btn::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: rgba(255,255,255,0);
+      transition: background .2s;
+    }
+    .btn:hover::after { background: rgba(255,255,255,.07); }
+    .btn:active { transform: scale(.97); }
+
+    .btn-primary {
+      background: var(--grad-main);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px rgba(0,212,255,.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      transform: translateY(-3px);
+      box-shadow: 0 0 18px rgba(0,212,255,.18);
+    }
+
+    .btn-ghost {
+      background: var(--bg-card);
+      color: var(--white);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid var(--border);
+    }
+    .btn-ghost:hover {
+      border-color: rgba(0,212,255,.5);
+      transform: translateY(-2px);
+    }
+
+    /* Ripple */
+    .ripple-wrap { position: relative; overflow: hidden; }
+    .ripple {
+      position: absolute; border-radius: 50%;
+      transform: scale(0);
+      animation: ripple .5s linear;
+      background: rgba(255,255,255,.18);
+      pointer-events: none;
+    }
+    @keyframes ripple { to { transform: scale(4); opacity: 0; } }
+
+    /* =====================================================
+       HERO SECTION
+    ===================================================== */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 8rem 0 5rem;
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .6rem;
+      padding: .4rem 1rem; border-radius: 99px;
+      background: rgba(0,212,255,.08);
+      border: 1px solid rgba(0,212,255,.2);
+      font-size: .78rem; font-weight: 500; color: var(--cyan);
+      margin-bottom: 1.5rem;
+    }
+    .hero-badge .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--cyan);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { box-shadow: 0 0 0 0 rgba(0,212,255,.6); }
+      50%      { box-shadow: 0 0 0 7px rgba(0,212,255,0); }
+    }
+
+    .hero-title {
+      font-family: var(--font-head);
+      font-size: var(--text-hero);
+      font-weight: 800; line-height: 1.05;
+      letter-spacing: -.04em;
+      margin-bottom: 1rem;
+    }
+    .hero-title .line2 {
+      display: block;
+      background: var(--grad-main);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-typing {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--muted); font-weight: 400;
+      margin-bottom: .5rem; min-height: 1.8em;
+    }
+    #typed-text { color: var(--white); font-weight: 500; }
+    .cursor-blink {
+      display: inline-block; width: 2px; height: 1.1em;
+      background: var(--cyan); margin-left: 2px;
+      vertical-align: text-bottom;
+      animation: blink .7s step-end infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .hero-sub {
+      color: var(--muted); font-size: 1rem; margin-bottom: 2.4rem;
+      display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+    }
+    .hero-sub span {
+      display: inline-flex; align-items: center; gap: .35rem;
+      color: var(--muted);
+    }
+    .hero-sub span i { color: var(--cyan); font-size: .8rem; }
+
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: .9rem; }
+
+    /* Hero visual */
+    .hero-visual {
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      animation: orbFloat 6s ease-in-out infinite;
+    }
+    .orb-1 {
+      width: 320px; height: 320px;
+      background: rgba(0,212,255,.14);
+      top: -40px; right: -40px;
+    }
+    .orb-2 {
+      width: 220px; height: 220px;
+      background: rgba(139,92,246,.18);
+      bottom: -20px; left: 10px;
+      animation-delay: -3s;
+    }
+    @keyframes orbFloat {
+      0%,100% { transform: translateY(0) scale(1); }
+      50%      { transform: translateY(-20px) scale(1.05); }
+    }
+
+    .code-window {
+      position: relative; z-index: 1;
+      background: rgba(255,255,255,.03);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(16px);
+      overflow: hidden;
+      width: 100%; max-width: 460px;
+      box-shadow: 0 24px 80px rgba(0,0,0,.5), 0 0 0 1px rgba(0,212,255,.1);
+      animation: windowFloat 5s ease-in-out infinite;
+    }
+    @keyframes windowFloat {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      50%      { transform: translateY(-12px) rotate(.4deg); }
+    }
+    .code-topbar {
+      padding: .9rem 1.2rem;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: .6rem;
+    }
+    .code-dot {
+      width: 11px; height: 11px; border-radius: 50%;
+    }
+    .code-dot:nth-child(1) { background: #ff5f57; }
+    .code-dot:nth-child(2) { background: #febc2e; }
+    .code-dot:nth-child(3) { background: #28c840; }
+    .code-filename {
+      margin-left: auto; font-size: .72rem;
+      color: var(--muted); font-family: 'Courier New', monospace;
+    }
+    .code-body { padding: 1.4rem 1.6rem; font-size: .8rem; line-height: 1.9; }
+    .code-body pre { margin: 0; white-space: pre-wrap; font-family: 'Courier New', monospace; }
+    .c-kw  { color: #c792ea; }
+    .c-fn  { color: #82aaff; }
+    .c-str { color: #c3e88d; }
+    .c-com { color: #546e7a; }
+    .c-num { color: #f78c6c; }
+    .c-cls { color: var(--cyan); }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      position: absolute; bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: .5rem;
+      color: var(--muted); font-size: .7rem; letter-spacing: .1em;
+      text-transform: uppercase; animation: bounceDown 2s ease-in-out infinite;
+    }
+    .scroll-mouse {
+      width: 22px; height: 36px; border: 1.5px solid rgba(255,255,255,.2);
+      border-radius: 99px; display: flex; justify-content: center; padding-top: 6px;
+    }
+    .scroll-mouse::before {
+      content: ''; width: 3px; height: 7px;
+      background: var(--cyan); border-radius: 99px;
+      animation: scrollWheel 1.5s ease-in-out infinite;
+    }
+    @keyframes scrollWheel {
+      0%   { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(10px); opacity: 0; }
+    }
+    @keyframes bounceDown {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* =====================================================
+       ABOUT SECTION
+    ===================================================== */
+    #about { padding: 7rem 0; }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1.2fr;
+      gap: 5rem; align-items: center;
+    }
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img-inner {
+      background: var(--grad-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .about-img-inner::before {
+      content: '';
+      position: absolute; top: -50%; left: -50%; right: -50%; bottom: -50%;
+      background: conic-gradient(from 0deg, transparent 0%, rgba(0,212,255,.06) 25%, transparent 50%);
+      animation: spin 8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .about-icon-big {
+      font-size: 6rem;
+      background: var(--grad-main);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; position: relative; z-index: 1;
+    }
+    .about-stats {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 1rem; margin-top: 1.8rem;
+    }
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem .8rem; text-align: center;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .stat-box:hover { border-color: var(--border-glow); transform: translateY(-4px); }
+    .stat-num {
+      font-family: var(--font-head);
+      font-size: 1.5rem; font-weight: 800;
+      background: var(--grad-main);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      white-space: nowrap;
+    }
+    .stat-label { font-size: .75rem; color: var(--muted); margin-top: .2rem; }
+
+    .about-content .section-label { margin-bottom: 1rem; }
+    .about-desc {
+      color: var(--muted); line-height: 1.8; margin: 1.2rem 0 2rem;
+    }
+    .about-tags {
+      display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 2rem;
+    }
+    .tag {
+      padding: .35rem .9rem;
+      background: rgba(0,212,255,.07);
+      border: 1px solid rgba(0,212,255,.18);
+      border-radius: 99px;
+      font-size: .78rem; color: var(--cyan); font-weight: 500;
+    }
+    .tech-list {
+      display: flex; flex-wrap: wrap; gap: .7rem;
+    }
+    .tech-item {
+      display: flex; align-items: center; gap: .4rem;
+      padding: .4rem .9rem;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 99px; font-size: .8rem; color: var(--muted);
+      transition: border-color var(--transition), color var(--transition);
+    }
+    .tech-item:hover { border-color: var(--purple); color: var(--white); }
+    .tech-item i { color: var(--purple); font-size: .75rem; }
+
+    /* =====================================================
+       SERVICES SECTION
+    ===================================================== */
+    #services { padding: 7rem 0; }
+    .services-header { text-align: center; margin-bottom: 4rem; }
+    .services-header .section-title { margin-top: .5rem; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.4rem;
+    }
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      position: relative; overflow: hidden;
+      cursor: default;
+      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+    .service-card::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: var(--grad-main);
+      opacity: 0; transition: opacity var(--transition);
+    }
+    .service-card:hover {
+      border-color: rgba(0,212,255,.3);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,.4), 0 0 30px rgba(0,212,255,.08);
+    }
+    .service-card:hover::before { opacity: 1; }
+
+    .service-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: var(--grad-card);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; margin-bottom: 1.2rem;
+      transition: box-shadow var(--transition);
+    }
+    .service-card:hover .service-icon {
+      box-shadow: 0 0 20px rgba(0,212,255,.25);
+    }
+    .service-icon i { background: var(--grad-main); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .service-title {
+      font-family: var(--font-head);
+      font-size: 1.05rem; font-weight: 700; margin-bottom: .6rem;
+    }
+    .service-desc { font-size: .88rem; color: var(--muted); line-height: 1.7; }
+
+    .service-num {
+      position: absolute; top: 1.5rem; right: 1.5rem;
+      font-family: var(--font-head); font-size: 3rem; font-weight: 800;
+      color: rgba(255,255,255,.025); line-height: 1;
+    }
+
+    /* =====================================================
+       PORTFOLIO SECTION
+    ===================================================== */
+    #portfolio { padding: 7rem 0; background: rgba(255,255,255,.01); }
+    .portfolio-header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem;
+    }
+    .portfolio-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.6rem;
+    }
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg); overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 60px rgba(0,0,0,.4), 0 0 35px rgba(139,92,246,.12);
+      border-color: rgba(139,92,246,.3);
+    }
+    .project-thumb {
+      height: 200px; position: relative; overflow: hidden;
+    }
+    .project-thumb-bg {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem; opacity: .6;
+      transition: transform var(--transition), opacity var(--transition);
+    }
+    .project-card:hover .project-thumb-bg { transform: scale(1.1); opacity: .9; }
+    .project-thumb-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(8,8,15,.9), transparent);
+      display: flex; align-items: flex-end; padding: 1.2rem;
+      opacity: 0; transition: opacity var(--transition);
+    }
+    .project-card:hover .project-thumb-overlay { opacity: 1; }
+    .project-body { padding: 1.5rem; }
+    .project-tags {
+      display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: .8rem;
+    }
+    .project-tag {
+      font-size: .7rem; padding: .2rem .65rem;
+      background: rgba(139,92,246,.12); border: 1px solid rgba(139,92,246,.25);
+      border-radius: 99px; color: #a78bfa;
+    }
+    .project-title {
+      font-family: var(--font-head); font-size: 1.1rem; font-weight: 700;
+      margin-bottom: .5rem;
+    }
+    .project-desc { font-size: .85rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.2rem; }
+    .project-footer {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .project-tech-list { display: flex; gap: .35rem; }
+    .project-tech {
+      font-size: .7rem; padding: .18rem .6rem;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 99px; color: var(--muted);
+    }
+
+    /* =====================================================
+       SHOWCASE / GALLERY
+    ===================================================== */
+    #showcase { padding: 7rem 0; }
+    .showcase-header { text-align: center; margin-bottom: 3.5rem; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto;
+      gap: 1rem;
+    }
+    .gallery-item {
+      border-radius: var(--radius); overflow: hidden;
+      position: relative; cursor: pointer;
+      background: var(--bg-card); border: 1px solid var(--border);
+      aspect-ratio: 4/3;
+      display: flex; align-items: center; justify-content: center;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .gallery-item:first-child {
+      grid-column: span 2;
+      aspect-ratio: 16/9;
+    }
+    .gallery-item:hover {
+      transform: scale(1.02);
+      box-shadow: 0 12px 40px rgba(0,0,0,.4);
+    }
+    .gallery-inner {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: .5rem;
+      transition: background var(--transition);
+    }
+    .gallery-item:hover .gallery-inner { background: rgba(0,212,255,.06); }
+    .gallery-icon { font-size: 2.5rem; opacity: .4; }
+    .gallery-label { font-size: .8rem; color: var(--muted); }
+    .gallery-zoom {
+      position: absolute; inset: 0;
+      background: rgba(8,8,15,.7);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity var(--transition);
+      font-size: 1.4rem; color: var(--cyan);
+    }
+    .gallery-item:hover .gallery-zoom { opacity: 1; }
+
+    /* =====================================================
+       TESTIMONIALS
+    ===================================================== */
+    #testimonials { padding: 7rem 0; background: rgba(255,255,255,.01); }
+    .testi-header { text-align: center; margin-bottom: 3.5rem; }
+    .testi-slider { overflow: hidden; position: relative; }
+    .testi-track {
+      display: flex; gap: 1.5rem;
+      transition: transform .5s cubic-bezier(.4,0,.2,1);
+    }
+    .testi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem; flex-shrink: 0;
+      width: calc(33.333% - 1rem);
+      position: relative;
+      transition: border-color var(--transition);
+    }
+    .testi-card:hover { border-color: rgba(0,212,255,.25); }
+    .testi-card::before {
+      content: '\201C';
+      position: absolute; top: 1.2rem; right: 1.5rem;
+      font-size: 4rem; line-height: 1;
+      color: rgba(0,212,255,.15);
+      font-family: Georgia, serif;
+    }
+    .testi-stars { color: #fbbf24; font-size: .85rem; margin-bottom: 1rem; }
+    .testi-text { color: var(--muted); line-height: 1.75; margin-bottom: 1.5rem; font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: .85rem; }
+    .testi-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--grad-main);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: .9rem; color: #fff; flex-shrink: 0;
+    }
+    .testi-name { font-weight: 600; font-size: .9rem; }
+    .testi-role { font-size: .75rem; color: var(--muted); }
+
+    .testi-controls {
+      display: flex; align-items: center; justify-content: center;
+      gap: .8rem; margin-top: 2rem;
+    }
+    .testi-btn {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--bg-card); border: 1px solid var(--border);
+      color: var(--white); cursor: pointer; font-size: .9rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: background var(--transition), border-color var(--transition);
+    }
+    .testi-btn:hover { background: rgba(0,212,255,.1); border-color: var(--cyan); }
+
+    .testi-dots { display: flex; gap: .5rem; }
+    .testi-dot {
+      width: 8px; height: 8px; border-radius: 99px;
+      background: var(--border); cursor: pointer;
+      transition: background var(--transition), width var(--transition);
+    }
+    .testi-dot.active { background: var(--cyan); width: 22px; }
+
+    /* =====================================================
+       PRICING
+    ===================================================== */
+    #pricing { padding: 7rem 0; }
+    .pricing-header { text-align: center; margin-bottom: 4rem; }
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem; align-items: start;
+    }
+    .pricing-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2.2rem;
+      position: relative; overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .pricing-card.featured {
+      border-color: rgba(0,212,255,.4);
+      background: linear-gradient(135deg, rgba(0,212,255,.06), rgba(139,92,246,.06));
+      box-shadow: 0 0 60px rgba(0,212,255,.1);
+      transform: translateY(-8px);
+    }
+    .pricing-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 24px 60px rgba(0,0,0,.35);
+    }
+    .pricing-card.featured:hover { transform: translateY(-14px); }
+
+    .pricing-badge {
+      position: absolute; top: 1.2rem; right: 1.2rem;
+      padding: .25rem .75rem; border-radius: 99px;
+      background: var(--grad-main); font-size: .7rem; font-weight: 700;
+      color: #fff;
+    }
+    .pricing-plan {
+      font-size: .75rem; letter-spacing: .15em; text-transform: uppercase;
+      color: var(--cyan); font-weight: 600; margin-bottom: .5rem;
+    }
+    .pricing-title {
+      font-family: var(--font-head); font-size: 1.5rem; font-weight: 800;
+      margin-bottom: 1rem;
+    }
+    .pricing-price {
+      margin-bottom: 1.8rem;
+    }
+    .pricing-price .amount {
+      font-family: var(--font-head); font-size: 2.6rem; font-weight: 800;
+      background: var(--grad-main);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; line-height: 1;
+    }
+    .pricing-price .period {
+      font-size: .85rem; color: var(--muted); margin-left: .3rem;
+    }
+    .pricing-divider {
+      height: 1px; background: var(--border); margin-bottom: 1.5rem;
+    }
+    .pricing-features { list-style: none; margin-bottom: 2rem; }
+    .pricing-features li {
+      display: flex; align-items: center; gap: .7rem;
+      font-size: .88rem; padding: .45rem 0; color: var(--muted);
+      border-bottom: 1px solid rgba(255,255,255,.03);
+    }
+    .pricing-features li:last-child { border-bottom: none; }
+    .pricing-features li i {
+      color: var(--cyan); font-size: .75rem; flex-shrink: 0;
+    }
+    .pricing-features li.no i { color: var(--muted); }
+    .pricing-features li.no { opacity: .45; }
+
+    /* =====================================================
+       ORDER FORM
+    ===================================================== */
+    #order { padding: 7rem 0; background: rgba(255,255,255,.01); }
+    .order-grid {
+      display: grid; grid-template-columns: .9fr 1.1fr;
+      gap: 4rem; align-items: start;
+    }
+    .order-info .section-title { margin-bottom: 1rem; }
+    .order-desc { color: var(--muted); line-height: 1.8; margin-bottom: 2rem; }
+    .order-features { list-style: none; }
+    .order-features li {
+      display: flex; align-items: flex-start; gap: .8rem;
+      padding: .7rem 0; border-bottom: 1px solid var(--border);
+      font-size: .9rem; color: var(--muted);
+    }
+    .order-features li:last-child { border-bottom: none; }
+    .order-features li i { color: var(--cyan); margin-top: .15rem; flex-shrink: 0; }
+
+    .order-form {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+    }
+    .form-group { margin-bottom: 1.3rem; }
+    .form-group label {
+      display: block; font-size: .82rem; font-weight: 500;
+      color: var(--muted); margin-bottom: .5rem;
+      text-transform: uppercase; letter-spacing: .06em;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%; padding: .8rem 1rem;
+      background: rgba(255,255,255,.04);
+      border: 1.5px solid var(--border);
+      border-radius: 10px; color: var(--white);
+      font-family: var(--font-body); font-size: .9rem;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      -webkit-appearance: none;
+    }
+    .form-group select option { background: #12121e; }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(0,212,255,.1);
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-submit {
+      width: 100%; padding: .95rem;
+      margin-top: .5rem;
+      background: var(--grad-main);
+      border: none; border-radius: 10px;
+      color: #fff; font-family: var(--font-body);
+      font-size: .95rem; font-weight: 700;
+      cursor: pointer; position: relative; overflow: hidden;
+      transition: box-shadow var(--transition), transform var(--transition);
+    }
+    .form-submit:hover {
+      box-shadow: 0 8px 28px rgba(0,212,255,.4);
+      transform: translateY(-2px);
+    }
+
+    /* =====================================================
+       CONTACT SECTION
+    ===================================================== */
+    #contact { padding: 7rem 0; }
+    .contact-inner { text-align: center; }
+    .contact-inner .section-title { margin-bottom: .8rem; }
+    .contact-sub { color: var(--muted); margin-bottom: 3rem; max-width: 480px; margin-left: auto; margin-right: auto; }
+    .contact-buttons { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 3.5rem; }
+    .contact-btn {
+      display: inline-flex; align-items: center; gap: .75rem;
+      padding: .95rem 2rem; border-radius: 14px;
+      font-size: .95rem; font-weight: 600;
+      text-decoration: none;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .contact-btn-wa {
+      background: #25D366; color: #fff;
+    }
+    .contact-btn-wa:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 35px rgba(37,211,102,.35);
+    }
+    .contact-btn-ig {
+      background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      color: #fff;
+    }
+    .contact-btn-ig:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 35px rgba(220,39,67,.35);
+    }
+    .contact-btn i { font-size: 1.1rem; }
+
+    .contact-info-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1rem; max-width: 700px; margin: 0 auto;
+    }
+    .contact-info-item {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.3rem;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .contact-info-item:hover { border-color: var(--border-glow); transform: translateY(-4px); }
+    .contact-info-item i { font-size: 1.2rem; margin-bottom: .5rem; display: block; }
+    .contact-info-item .label { font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; margin-bottom: .25rem; }
+    .contact-info-item .value { font-size: .85rem; color: var(--white); font-weight: 500; }
+
+    /* =====================================================
+       FOOTER
+    ===================================================== */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 0;
+    }
+    .footer-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1.5rem;
+    }
+    .footer-copy { font-size: .82rem; color: var(--muted); }
+    .footer-copy span { color: var(--cyan); }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { font-size: .82rem; color: var(--muted); text-decoration: none; transition: color var(--transition); }
+    .footer-links a:hover { color: var(--white); }
+    .footer-socials { display: flex; gap: .8rem; }
+    .footer-social {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: .85rem; text-decoration: none;
+      transition: color var(--transition), border-color var(--transition), background var(--transition);
+    }
+    .footer-social:hover { color: var(--cyan); border-color: var(--border-glow); background: rgba(0,212,255,.06); }
+
+    /* =====================================================
+       SECTION DIVIDER / GRADIENT LINE
+    ===================================================== */
+    .section-divider {
+      height: 2px;
+      background: linear-gradient(90deg,
+        transparent 0%,
+        var(--cyan) 20%,
+        var(--purple) 50%,
+        var(--cyan) 80%,
+        transparent 100%
+      );
+      opacity: 0.25;
+      margin: 0;
+    }
+
+    /* =====================================================
+       BACK TO TOP
+    ===================================================== */
+    :root {
+      --mobile-cta-height: 72px;
+    }
+
+    #back-top {
+      position: fixed; bottom: 2rem; right: 2rem;
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--grad-main);
+      border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 1rem;
+      opacity: 0; transform: translateY(20px);
+      transition: opacity var(--transition), transform var(--transition), box-shadow var(--transition);
+      z-index: 96;
+    }
+    #back-top.show { opacity: 1; transform: translateY(0); }
+    #back-top:hover { box-shadow: 0 8px 24px rgba(0,212,255,.45); }
+
+    /* =====================================================
+       RESPONSIVE
+    ===================================================== */
+    @media (max-width: 960px) {
+      .hero-inner    { grid-template-columns: 1fr; }
+      .hero-visual   {
+        position: relative;
+        margin-top: 2rem;
+        transform: scale(0.85);
+        transform-origin: top center;
+        opacity: 0.9;
+      }
+      .code-window   { max-width: 100%; font-size: 0.75rem; }
+      .about-grid    { grid-template-columns: 1fr; }
+      .about-stats   { grid-template-columns: repeat(3,1fr); }
+      .pricing-grid  { grid-template-columns: 1fr; }
+      .pricing-card.featured { transform: none; }
+      .order-grid    { grid-template-columns: 1fr; }
+      .testi-card    { width: calc(100% - .75rem); }
+      .nav-links     { display: none; }
+      .nav-burger    { display: flex; }
+      .gallery-grid  { grid-template-columns: 1fr 1fr; }
+      .gallery-item:first-child { grid-column: span 2; }
+      .contact-info-grid { grid-template-columns: 1fr; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      #hero {
+        padding: 5rem 0 3.5rem;
+        min-height: auto;
+      }
+      .hero-title {
+        font-size: clamp(1.7rem, 8vw, 2.4rem);
+      }
+      .hero-typing {
+        font-size: .92rem;
+      }
+      .hero-visual {
+        transform: scale(0.78);
+        transform-origin: top center;
+        margin-top: 1rem;
+        margin-bottom: -2rem;
+      }
+
+      /* About section fix */
+      #about { padding: 3rem 0; }
+      .about-img-inner {
+        padding: 1.2rem 1rem;
+      }
+      .about-icon-big {
+        font-size: 3rem;
+      }
+      .about-stats {
+        gap: .5rem;
+        margin-top: 1rem;
+      }
+      .stat-box {
+        padding: .7rem .4rem;
+      }
+      .stat-num {
+        font-size: clamp(.8rem, 4vw, 1.1rem);
+      }
+      .stat-label {
+        font-size: .6rem;
+      }
+
+      .gallery-grid  { grid-template-columns: 1fr; }
+      .gallery-item:first-child { grid-column: span 1; }
+      .form-row      { grid-template-columns: 1fr; }
+      .hero-buttons  { flex-direction: column; align-items: flex-start; }
+      .footer-inner  { flex-direction: column; align-items: center; text-align: center; }
+      body { padding-bottom: var(--mobile-cta-height); }
+      #back-top { bottom: calc(var(--mobile-cta-height) + 1rem); z-index: 96; }
+    }
+
+    /* =====================================================
+       MOBILE STICKY CTA
+    ===================================================== */
+    .mobile-sticky-cta {
+      display: none;
+    }
+    @media (max-width: 600px) {
+      .mobile-sticky-cta {
+        display: flex;
+        position: fixed;
+        bottom: 0; left: 0; right: 0;
+        height: var(--mobile-cta-height);
+        box-sizing: border-box;
+        background: rgba(8,8,15,.96);
+        backdrop-filter: blur(12px);
+        padding: .75rem 1rem;
+        border-top: 1px solid var(--border);
+        z-index: 95;
+        gap: .6rem;
+      }
+      .mobile-sticky-cta a {
+        flex: 1; text-align: center; padding: .7rem .5rem;
+        font-size: .82rem; font-weight: 600;
+        border-radius: 10px; text-decoration: none;
+        display: flex; align-items: center; justify-content: center; gap: .4rem;
+      }
+      .mobile-cta-primary {
+        background: var(--grad-main); color: #fff;
+      }
+      .mobile-cta-secondary {
+        background: var(--bg-card); color: var(--white);
+        border: 1px solid var(--border);
+      }
+    }
+
+    /* =====================================================
+       SKIP LINK (A11Y)
+    ===================================================== */
+    .skip-link {
+      position: absolute; top: -50px; left: 0;
+      background: var(--cyan); color: #000;
+      padding: .6rem 1rem; z-index: 10000;
+      font-weight: 600; font-size: .9rem;
+      border-radius: 0 0 8px 0;
+      transition: top .3s;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 0; }
+
+    /* =====================================================
+       WHATSAPP WIDGET
+    ===================================================== */
+    .wa-widget {
+      position: fixed; bottom: 5.5rem; right: 2rem;
+      z-index: 97; display: flex; flex-direction: column; align-items: flex-end; gap: .6rem;
+      opacity: 0; pointer-events: none;
+      transition: opacity .4s ease;
+    }
+    .wa-widget.visible { opacity: 1; pointer-events: all; }
+    @media (max-width: 600px) {
+      .wa-widget { bottom: calc(var(--mobile-cta-height) + 1.5rem); z-index: 97; }
+    }
+    .wa-bubble {
+      background: rgba(8,8,15,.95);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      color: var(--white); font-size: .82rem;
+      padding: .5rem .9rem; border-radius: 10px;
+      white-space: nowrap; cursor: pointer;
+      animation: waBubbleIn .4s ease;
+    }
+    @keyframes waBubbleIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .wa-button {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: #25D366;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 1.5rem;
+      text-decoration: none;
+      box-shadow: 0 6px 24px rgba(37,211,102,.4);
+      transition: transform .3s, box-shadow .3s;
+    }
+    .wa-button:hover { transform: scale(1.08); box-shadow: 0 8px 30px rgba(37,211,102,.55); }
+
+    /* =====================================================
+       PORTFOLIO FILTER
+    ===================================================== */
+    .portfolio-filters {
+      display: flex; flex-wrap: wrap; gap: .5rem;
+      margin-bottom: 2rem;
+    }
+    .filter-btn {
+      padding: .35rem .9rem; border-radius: 99px;
+      border: 1.5px solid var(--border);
+      background: transparent; color: var(--muted);
+      font-family: var(--font-body); font-size: .8rem; font-weight: 500;
+      cursor: pointer; transition: all var(--transition);
+    }
+    .filter-btn:hover { border-color: var(--cyan); color: var(--white); }
+    .filter-btn.active {
+      background: var(--grad-main); border-color: transparent; color: #fff;
+    }
+    .project-card { transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition), opacity .3s, max-height .3s; }
+    .project-card.hidden { display: none; }
+
+    /* =====================================================
+       SOCIAL PROOF TOAST
+    ===================================================== */
+    .sp-toast {
+      position: fixed; bottom: 5.5rem; left: 1.5rem;
+      background: rgba(8,8,15,.95);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      border-radius: 12px; padding: .75rem 1rem;
+      display: flex; align-items: center; gap: .7rem;
+      z-index: 97; max-width: 280px;
+      transform: translateY(20px); opacity: 0;
+      transition: transform .4s ease, opacity .4s ease;
+      pointer-events: none;
+    }
+    .sp-toast.show { transform: translateY(0); opacity: 1; pointer-events: all; }
+    @media (max-width: 600px) { .sp-toast { bottom: calc(var(--mobile-cta-height) + 1rem); left: 1rem; max-width: calc(100vw - 2rem); } }
+    .sp-toast-icon { font-size: 1.4rem; flex-shrink: 0; }
+    .sp-toast-text { font-size: .8rem; line-height: 1.5; color: var(--white); }
+    .sp-toast-text strong { color: var(--cyan); }
+
+    /* =====================================================
+       EXIT INTENT MODAL
+    ===================================================== */
+    .exit-overlay {
+      position: fixed; inset: 0; z-index: 9000;
+      background: rgba(0,0,0,.7); backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; visibility: hidden;
+      transition: opacity .3s, visibility .3s;
+    }
+    .exit-overlay.show { opacity: 1; visibility: visible; }
+    .exit-modal {
+      background: #0f0f1a;
+      border: 1px solid rgba(0,212,255,.3);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem; max-width: 420px; width: 90%;
+      text-align: center; position: relative;
+      box-shadow: 0 0 60px rgba(0,212,255,.15);
+    }
+    .exit-close {
+      position: absolute; top: 1rem; right: 1rem;
+      background: none; border: none; color: var(--muted);
+      cursor: pointer; font-size: 1.1rem;
+      transition: color var(--transition);
+    }
+    .exit-close:hover { color: var(--white); }
+    .exit-modal h3 { font-family: var(--font-head); font-size: 1.6rem; margin-bottom: .5rem; }
+    .exit-modal p  { color: var(--muted); margin-bottom: 1.5rem; font-size: .9rem; }
+    .exit-badge {
+      display: inline-block;
+      background: rgba(245,158,11,.15);
+      border: 1px solid rgba(245,158,11,.35);
+      color: #fbbf24; border-radius: 99px;
+      padding: .3rem 1rem; font-size: .82rem; font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+
+    /* =====================================================
+       GALLERY LIGHTBOX
+    ===================================================== */
+    .lightbox-overlay {
+      position: fixed; inset: 0; z-index: 8000;
+      background: rgba(0,0,0,.88); backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s;
+      cursor: pointer;
+    }
+    .lightbox-overlay.show { opacity: 1; visibility: visible; }
+    .lightbox-inner {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem; max-width: 500px; width: 90%;
+      text-align: center; cursor: default;
+    }
+    .lightbox-icon { font-size: 4rem; margin-bottom: 1rem; }
+    .lightbox-title { font-family: var(--font-head); font-size: 1.3rem; margin-bottom: .5rem; }
+    .lightbox-desc { color: var(--muted); font-size: .9rem; }
+
+    /* =====================================================
+       PRICING SOCIAL PROOF
+    ===================================================== */
+    .pricing-social-proof {
+      display: flex; align-items: center; gap: .4rem;
+      margin-bottom: 1rem; font-size: .8rem; color: var(--muted);
+    }
+    .pricing-social-proof i { color: #f59e0b; }
+
+  </style>
+</head>
+<body>
+
+<!-- Skip Link (A11Y) -->
+<a href="#main-content" class="skip-link">Langsung ke konten</a>
+
+<!-- =====================================================
+     CURSOR GLOW
+===================================================== -->
+<div id="cursor-glow"></div>
+
+<!-- =====================================================
+     LOADING SCREEN
+===================================================== -->
+<div id="loader">
+  <div class="loader-logo">PixelCraft</div>
+  <div class="loader-bar-wrap">
+    <div class="loader-bar"></div>
+  </div>
+  <div class="loader-text">Building digital experiences</div>
+  <div class="loader-dots" style="margin-top:.8rem">
+    <span></span><span></span><span></span>
+  </div>
+  <button id="loader-skip" onclick="skipLoader()" style="margin-top:1.5rem;background:none;border:1px solid rgba(255,255,255,.15);color:var(--muted);padding:.4rem 1rem;border-radius:99px;font-size:.75rem;cursor:pointer;font-family:var(--font-body);letter-spacing:.05em;transition:all .3s;">
+    Skip →
+  </button>
+</div>
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">Pixel<span style="opacity:.6">Craft</span></a>
+
+    <ul class="nav-links">
+      <li><a href="#about">Tentang</a></li>
+      <li><a href="#services">Layanan</a></li>
+      <li><a href="#portfolio">Portofolio</a></li>
+      <li><a href="#pricing">Harga</a></li>
+      <li><a href="#contact">Kontak</a></li>
+      <li><a href="#order" class="nav-cta">Diskusi Gratis</a></li>
+    </ul>
+
+    <button class="nav-burger" id="navBurger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="nav-mobile" id="navMobile">
+  <a href="#about"     onclick="closeMobileNav()">Tentang</a>
+  <a href="#services"  onclick="closeMobileNav()">Layanan</a>
+  <a href="#portfolio" onclick="closeMobileNav()">Portofolio</a>
+  <a href="#pricing"   onclick="closeMobileNav()">Harga</a>
+  <a href="#order"     onclick="closeMobileNav()">Order</a>
+  <a href="#contact"   onclick="closeMobileNav()">Kontak</a>
+</div>
+
+<!-- =====================================================
+     HERO SECTION
+===================================================== -->
+<section id="hero" aria-label="Hero">
+  <div id="main-content"></div>
+  <div class="grid-bg"></div>
+
+  <!-- Background orbs -->
+  <div style="position:absolute;top:15%;left:5%;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(0,212,255,.06),transparent 70%);pointer-events:none;animation:orbFloat 8s ease-in-out infinite;"></div>
+  <div style="position:absolute;bottom:10%;right:8%;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.08),transparent 70%);pointer-events:none;animation:orbFloat 10s ease-in-out infinite reverse;"></div>
+
+  <div class="container">
+    <div class="hero-inner">
+
+      <!-- Hero Copy -->
+      <div class="hero-copy" data-aos="fade-up">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          🟢 Menerima project baru — Response &lt; 2 jam
+        </div>
+
+        <h1 class="hero-title">
+          PixelCraft
+          <span class="line2">Website UMKM<br>yang Menghasilkan</span>
+        </h1>
+
+        <p class="hero-typing">
+          <span id="typed-text"></span><span class="cursor-blink"></span>
+        </p>
+
+        <div class="hero-sub">
+          <span><i class="fas fa-rocket"></i> Launch dalam 3 hari</span>
+          <span><i class="fas fa-comments"></i> Support 24/7</span>
+          <span><i class="fas fa-paint-brush"></i> Revisi gratis</span>
+        </div>
+
+        <div class="hero-buttons">
+          <a href="#order" class="btn btn-primary ripple-wrap">
+            <i class="fas fa-paper-plane"></i> Diskusi Gratis Sekarang
+          </a>
+          <a href="#portfolio" class="btn btn-outline ripple-wrap">
+            <i class="fas fa-th-large"></i> Lihat Portofolio
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Visual -->
+      <div class="hero-visual" data-aos="fade-left" data-aos-delay="200">
+        <div class="hero-orb orb-1"></div>
+        <div class="hero-orb orb-2"></div>
+
+        <div class="code-window">
+          <div class="code-topbar">
+            <div class="code-dot"></div>
+            <div class="code-dot"></div>
+            <div class="code-dot"></div>
+            <span class="code-filename">pixelcraft.js</span>
+          </div>
+          <div class="code-body">
+            <pre><span class="c-com">// PixelCraft — Let's Build Together 🚀</span>
+
+<span class="c-kw">const</span> <span class="c-fn">PixelCraft</span> = {
+  <span class="c-cls">name</span>: <span class="c-str">"PixelCraft Studio"</span>,
+  <span class="c-cls">services</span>: [
+    <span class="c-str">"Website Profesional"</span>,
+    <span class="c-str">"Landing Page"</span>,
+    <span class="c-str">"Toko Online"</span>,
+    <span class="c-str">"Bantuan Coding"</span>
+  ],
+  <span class="c-cls">quality</span>: <span class="c-str">"Premium ⭐"</span>,
+  <span class="c-cls">response</span>: <span class="c-str">"Fast 🚀"</span>,
+};
+
+<span class="c-fn">console</span>.<span class="c-cls">log</span>(<span class="c-str">"Ready to craft! ✨"</span>);</pre>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="scroll-indicator">
+    <div class="scroll-mouse"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- =====================================================
+     ABOUT SECTION
+===================================================== -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+
+      <!-- Left: Visual + Stats -->
+      <div data-aos="fade-right">
+        <div class="about-img-inner">
+          <div class="about-icon-big"><i class="fas fa-code"></i></div>
+          <p style="color:var(--muted);font-size:.85rem;margin-top:.8rem;position:relative;z-index:1;">Crafting digital solutions since 2026</p>
+        </div>
+        <div class="about-stats">
+          <div class="stat-box">
+            <div class="stat-num" data-count="50">0</div>
+            <div class="stat-label">Project Selesai</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" data-count="98" data-suffix="%">0</div>
+            <div class="stat-label">Client Puas</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" data-count="3" data-suffix=" hari">0</div>
+            <div class="stat-label">Rata-rata Pengerjaan</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Content -->
+      <div class="about-content" data-aos="fade-left" data-aos-delay="100">
+        <span class="section-label">Tentang Kami</span>
+        <h2 class="section-title">Solusi Digital <span class="grad-text">Untuk Semua</span></h2>
+        <p class="about-desc">
+          PixelCraft adalah jasa pembuatan website modern yang hadir untuk membantu UMKM, pelajar, mahasiswa, dan bisnis kecil tampil profesional di dunia digital. Kami tidak hanya membuat website — kami membangun pengalaman digital yang berkesan.
+        </p>
+        <p class="about-desc" style="margin-top:-.5rem">
+          Selain pembuatan website, kami juga menyediakan bantuan tugas coding, konsultasi pengembangan, dan desain UI untuk berbagai kebutuhan. Fast response, harga terjangkau, hasil premium.
+        </p>
+        <div class="about-tags">
+          <span class="tag">UMKM</span>
+          <span class="tag">Pelajar & Mahasiswa</span>
+          <span class="tag">Bisnis Kecil</span>
+          <span class="tag">Startup</span>
+          <span class="tag">Freelancer</span>
+        </div>
+        <div class="tech-list">
+          <div class="tech-item"><i class="fab fa-html5"></i> HTML/CSS</div>
+          <div class="tech-item"><i class="fab fa-js"></i> JavaScript</div>
+          <div class="tech-item"><i class="fab fa-react"></i> React</div>
+          <div class="tech-item"><i class="fab fa-node-js"></i> Node.js</div>
+          <div class="tech-item"><i class="fab fa-php"></i> PHP</div>
+          <div class="tech-item"><i class="fas fa-database"></i> MySQL</div>
+          <div class="tech-item"><i class="fab fa-figma"></i> Figma</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- =====================================================
+     SERVICES SECTION
+===================================================== -->
+<section id="services">
+  <div class="container">
+    <div class="services-header" data-aos="fade-up">
+      <span class="section-label">Apa yang Kami Buat</span>
+      <h2 class="section-title">Layanan <span class="grad-text">Kami</span></h2>
+      <p style="color:var(--muted);max-width:500px;margin:.8rem auto 0;font-size:.95rem;">Dari website sederhana hingga platform digital kompleks — semua bisa kami kerjakan.</p>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="service-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="service-num">01</div>
+        <div class="service-icon"><i class="fas fa-globe"></i></div>
+        <div class="service-title">Pembuatan Website</div>
+        <p class="service-desc">Website profesional dan responsif untuk berbagai kebutuhan bisnis maupun personal, dibangun dengan teknologi modern.</p>
+      </div>
+
+      <div class="service-card" data-aos="fade-up" data-aos-delay="60">
+        <div class="service-num">02</div>
+        <div class="service-icon"><i class="fas fa-rocket"></i></div>
+        <div class="service-title">Landing Page Bisnis</div>
+        <p class="service-desc">Landing page yang dioptimalkan untuk konversi tinggi, dirancang untuk menarik perhatian pelanggan potensial Anda.</p>
+      </div>
+
+      <div class="service-card" data-aos="fade-up" data-aos-delay="120">
+        <div class="service-num">03</div>
+        <div class="service-icon"><i class="fas fa-store"></i></div>
+        <div class="service-title">Website UMKM</div>
+        <p class="service-desc">Website khusus UMKM agar bisnis lokal Anda bisa dikenal lebih luas dan tampak profesional di mata pelanggan.</p>
+      </div>
+
+      <div class="service-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="service-num">04</div>
+        <div class="service-icon"><i class="fas fa-user-tie"></i></div>
+        <div class="service-title">Website Portofolio</div>
+        <p class="service-desc">Tampilkan karya dan pengalamanmu dengan website portofolio yang elegan dan berkesan untuk menarik klien baru.</p>
+      </div>
+
+      <div class="service-card" data-aos="fade-up" data-aos-delay="60">
+        <div class="service-num">05</div>
+        <div class="service-icon"><i class="fas fa-shopping-cart"></i></div>
+        <div class="service-title">Toko Online</div>
+        <p class="service-desc">Platform e-commerce lengkap dengan manajemen produk, keranjang belanja, dan sistem pembayaran yang terintegrasi.</p>
+      </div>
+
+      <div class="service-card" data-aos="fade-up" data-aos-delay="120">
+        <div class="service-num">06</div>
+        <div class="service-icon"><i class="fas fa-palette"></i></div>
+        <div class="service-title">Desain UI Website</div>
+        <p class="service-desc">Desain antarmuka yang modern, intuitif, dan estetis menggunakan prinsip UI/UX terbaik untuk pengalaman pengguna optimal.</p>
+      </div>
+
+      <div class="service-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="service-num">07</div>
+        <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
+        <div class="service-title">Bantuan Tugas Coding</div>
+        <p class="service-desc">Stuck di tugas programming? Kami siap membantu debug, menjelaskan konsep, atau menyelesaikan tugas coding Anda.</p>
+      </div>
+
+      <div class="service-card" data-aos="fade-up" data-aos-delay="60">
+        <div class="service-num">08</div>
+        <div class="service-icon"><i class="fas fa-comments"></i></div>
+        <div class="service-title">Konsultasi Website</div>
+        <p class="service-desc">Tidak tahu harus mulai dari mana? Konsultasikan kebutuhan digital Anda dengan tim PixelCraft secara gratis.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- =====================================================
+     PORTFOLIO SECTION
+===================================================== -->
+<section id="portfolio">
+  <div class="container">
+    <div class="portfolio-header" data-aos="fade-up">
+      <div>
+        <span class="section-label">Karya Kami</span>
+        <h2 class="section-title">Portofolio <span class="grad-text">Project</span></h2>
+      </div>
+      <a href="#order" class="btn btn-outline" style="flex-shrink:0">
+        <i class="fas fa-plus"></i> Tambah Project Anda
+      </a>
+    </div>
+
+    <div class="portfolio-filters" data-aos="fade-up">
+      <button class="filter-btn active" data-filter="all">Semua</button>
+      <button class="filter-btn" data-filter="web-app">Web App</button>
+      <button class="filter-btn" data-filter="landing-page">Landing Page</button>
+      <button class="filter-btn" data-filter="umkm">UMKM</button>
+    </div>
+
+    <div class="portfolio-grid">
+
+      <!-- Kasir Modern -->
+      <div class="project-card" data-aos="fade-up" data-aos-delay="0" data-category="web-app">
+        <div class="project-thumb" style="background:linear-gradient(135deg,rgba(0,212,255,.12),rgba(139,92,246,.1));">
+          <div class="project-thumb-bg" style="font-size:1px;">
+            <i class="fas fa-cash-register" style="font-size:4.5rem;opacity:.55;background:var(--grad-main);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;"></i>
+          </div>
+          <div class="project-thumb-overlay">
+            <a href="https://kasir-modern-amber.vercel.app/pos-kasir.html" target="_blank" rel="noopener" style="color:#fff;font-size:.85rem;font-weight:500;">Lihat Website →</a>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="project-tag">Web App</span>
+            <span class="project-tag">SaaS</span>
+          </div>
+          <div class="project-title">Website Kasir Modern</div>
+          <p class="project-desc">Aplikasi kasir berbasis web dengan fitur manajemen produk, transaksi real-time, dan laporan penjualan harian otomatis.</p>
+          <div class="project-footer">
+            <div class="project-tech-list">
+              <span class="project-tech">React</span>
+              <span class="project-tech">Node.js</span>
+              <span class="project-tech">MySQL</span>
+            </div>
+            <a href="https://kasir-modern-amber.vercel.app/pos-kasir.html" target="_blank" rel="noopener" class="btn btn-ghost" style="padding:.4rem .9rem;font-size:.78rem;border-radius:8px;">
+              Lihat Web <i class="fas fa-external-link-alt" style="font-size:.7rem"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Restoran Digital -->
+      <div class="project-card" data-aos="fade-up" data-aos-delay="80" data-category="landing-page umkm">
+        <div class="project-thumb" style="background:linear-gradient(135deg,rgba(236,72,153,.1),rgba(251,146,60,.1));">
+          <div class="project-thumb-bg" style="font-size:1px;">
+            <i class="fas fa-utensils" style="font-size:4.5rem;opacity:.55;background:linear-gradient(135deg,var(--pink),#fb923c);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;"></i>
+          </div>
+          <div class="project-thumb-overlay">
+            <a href="https://restoran-eta-khaki.vercel.app/angkringan-sego.html" target="_blank" rel="noopener" style="color:#fff;font-size:.85rem;font-weight:500;">Lihat Website →</a>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="project-tag">Landing Page</span>
+            <span class="project-tag">UMKM</span>
+          </div>
+          <div class="project-title">Website Restoran Digital</div>
+          <p class="project-desc">Website restoran modern dengan menu digital interaktif, sistem reservasi online, dan integrasi Google Maps.</p>
+          <div class="project-footer">
+            <div class="project-tech-list">
+              <span class="project-tech">HTML/CSS</span>
+              <span class="project-tech">JS</span>
+              <span class="project-tech">PHP</span>
+            </div>
+            <a href="https://restoran-eta-khaki.vercel.app/angkringan-sego.html" target="_blank" rel="noopener" class="btn btn-ghost" style="padding:.4rem .9rem;font-size:.78rem;border-radius:8px;">
+              Lihat Web <i class="fas fa-external-link-alt" style="font-size:.7rem"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- =====================================================
+     GALLERY / SHOWCASE
+===================================================== -->
+<section id="showcase">
+  <div class="container">
+    <div class="showcase-header" data-aos="fade-up">
+      <span class="section-label">Gallery Karya</span>
+      <h2 class="section-title">Visual <span class="grad-text">Showcase</span></h2>
+    </div>
+
+    <div class="gallery-grid">
+
+      <div class="gallery-item" data-aos="fade-up" style="background:linear-gradient(135deg,rgba(0,212,255,.06),rgba(139,92,246,.06))">
+        <div class="gallery-inner">
+          <div class="gallery-icon">🖥️</div>
+          <div class="gallery-label">Dashboard Modern</div>
+        </div>
+        <div class="gallery-zoom"><i class="fas fa-search-plus"></i></div>
+      </div>
+
+      <div class="gallery-item" data-aos="fade-up" data-aos-delay="60" style="background:linear-gradient(135deg,rgba(236,72,153,.06),rgba(251,146,60,.06))">
+        <div class="gallery-inner">
+          <div class="gallery-icon">📱</div>
+          <div class="gallery-label">Mobile Responsive</div>
+        </div>
+        <div class="gallery-zoom"><i class="fas fa-search-plus"></i></div>
+      </div>
+
+      <div class="gallery-item" data-aos="fade-up" data-aos-delay="100" style="background:linear-gradient(135deg,rgba(52,211,153,.06),rgba(6,182,212,.06))">
+        <div class="gallery-inner">
+          <div class="gallery-icon">🛒</div>
+          <div class="gallery-label">E-Commerce</div>
+        </div>
+        <div class="gallery-zoom"><i class="fas fa-search-plus"></i></div>
+      </div>
+
+      <div class="gallery-item" data-aos="fade-up" data-aos-delay="40" style="background:linear-gradient(135deg,rgba(251,191,36,.06),rgba(245,158,11,.06))">
+        <div class="gallery-inner">
+          <div class="gallery-icon">✨</div>
+          <div class="gallery-label">Landing Page</div>
+        </div>
+        <div class="gallery-zoom"><i class="fas fa-search-plus"></i></div>
+      </div>
+
+      <div class="gallery-item" data-aos="fade-up" data-aos-delay="80" style="background:linear-gradient(135deg,rgba(139,92,246,.08),rgba(236,72,153,.06))">
+        <div class="gallery-inner">
+          <div class="gallery-icon">👤</div>
+          <div class="gallery-label">Portofolio Personal</div>
+        </div>
+        <div class="gallery-zoom"><i class="fas fa-search-plus"></i></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- =====================================================
+     TESTIMONIALS
+===================================================== -->
+<section id="testimonials">
+  <div class="container">
+    <div class="testi-header" data-aos="fade-up">
+      <span class="section-label">Kata Mereka</span>
+      <h2 class="section-title">Testimoni <span class="grad-text">Client</span></h2>
+    </div>
+
+    <div class="testi-slider" data-aos="fade-up" data-aos-delay="100">
+      <div class="testi-track" id="testiTrack">
+
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"Website saya jadi terlihat sangat profesional! PixelCraft benar-benar memahami kebutuhan UMKM saya. Respon cepat dan hasilnya melebihi ekspektasi."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">AR</div>
+            <div>
+              <div class="testi-name">Andini Rahayu</div>
+              <div class="testi-role">Pemilik Toko Kue, Bandung</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"Sangat membantu tugas coding saya! Penjelasannya jelas, sabar, dan hasilnya bisa saya pahami. Nilai ujian langsung naik drastis hehe."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">FH</div>
+            <div>
+              <div class="testi-name">Farhan Hidayat</div>
+              <div class="testi-role">Mahasiswa Teknik Informatika</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"Landing page yang dibuat PixelCraft sukses meningkatkan leads bisnis kami. Desainnya keren banget, modern dan konversinya tinggi!"</p>
+          <div class="testi-author">
+            <div class="testi-avatar">DS</div>
+            <div>
+              <div class="testi-name">Dika Santoso</div>
+              <div class="testi-role">Digital Marketer, Jakarta</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"Harga terjangkau tapi kualitasnya premium! Website toko online saya sudah menghasilkan banyak transaksi. Terima kasih PixelCraft 🙏"</p>
+          <div class="testi-author">
+            <div class="testi-avatar">NP</div>
+            <div>
+              <div class="testi-name">Nina Pratiwi</div>
+              <div class="testi-role">Pengusaha Fashion Online</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-stars">★★★★☆</div>
+          <p class="testi-text">"Fast response dan komunikasinya enak banget! Revisi ditampung dengan baik. Website portofolio saya langsung dapat banyak pujian dari recruiter."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">RW</div>
+            <div>
+              <div class="testi-name">Rizky Wibowo</div>
+              <div class="testi-role">Fresh Graduate, Semarang</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="testi-controls" data-aos="fade-up">
+      <button class="testi-btn" id="testiPrev"><i class="fas fa-chevron-left"></i></button>
+      <div class="testi-dots" id="testiDots"></div>
+      <button class="testi-btn" id="testiNext"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- =====================================================
+     PRICING SECTION
+===================================================== -->
+<section id="pricing">
+  <div class="container">
+    <div class="pricing-header" data-aos="fade-up">
+      <span class="section-label">Investasi</span>
+      <h2 class="section-title">Paket <span class="grad-text">Harga</span></h2>
+      <p style="color:var(--muted);max-width:500px;margin:.8rem auto 0;font-size:.95rem;">Pilih paket yang sesuai kebutuhanmu. Harga transparan, tanpa biaya tersembunyi.</p>
+    </div>
+
+    <div class="pricing-grid">
+
+      <!-- Basic -->
+      <div class="pricing-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="pricing-plan">Paket</div>
+        <div class="pricing-title">Basic</div>
+        <div class="pricing-price">
+          <span class="amount">150rb</span>
+          <span class="period">/ project</span>
+        </div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li><i class="fas fa-check-circle"></i> Landing Page 1 halaman</li>
+          <li><i class="fas fa-check-circle"></i> Desain modern & responsif</li>
+          <li><i class="fas fa-check-circle"></i> Form kontak</li>
+          <li><i class="fas fa-check-circle"></i> 1x revisi</li>
+          <li><i class="fas fa-check-circle"></i> Pengiriman 3–5 hari</li>
+          <li class="no"><i class="fas fa-times-circle"></i> Animasi custom</li>
+          <li class="no"><i class="fas fa-times-circle"></i> Database</li>
+          <li class="no"><i class="fas fa-times-circle"></i> Admin panel</li>
+        </ul>
+        <a href="#order" class="btn btn-outline" style="width:100%;justify-content:center;">
+          Pilih Basic
+        </a>
+      </div>
+
+      <!-- Standard (Featured) -->
+      <div class="pricing-card featured" data-aos="fade-up" data-aos-delay="80">
+        <div class="pricing-badge">Populer</div>
+        <div class="pricing-social-proof">
+          <i class="fas fa-fire"></i>
+          Dipilih 47 client bulan ini
+        </div>
+        <div class="pricing-plan">Paket</div>
+        <div class="pricing-title">Standard</div>
+        <div class="pricing-price">
+          <span class="amount">350rb</span>
+          <span class="period">/ project</span>
+        </div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li><i class="fas fa-check-circle"></i> Website multi-halaman (5 hal)</li>
+          <li><i class="fas fa-check-circle"></i> Desain premium & animasi</li>
+          <li><i class="fas fa-check-circle"></i> Form + database sederhana</li>
+          <li><i class="fas fa-check-circle"></i> 3x revisi</li>
+          <li><i class="fas fa-check-circle"></i> Pengiriman 5–7 hari</li>
+          <li><i class="fas fa-check-circle"></i> Mobile responsive</li>
+          <li><i class="fas fa-check-circle"></i> SEO dasar</li>
+          <li class="no"><i class="fas fa-times-circle"></i> Admin panel</li>
+        </ul>
+        <a href="#order" class="btn btn-primary" style="width:100%;justify-content:center;">
+          Pilih Standard
+        </a>
+      </div>
+
+      <!-- Premium -->
+      <div class="pricing-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="pricing-plan">Paket</div>
+        <div class="pricing-title">Premium</div>
+        <div class="pricing-price">
+          <span class="amount">750rb</span>
+          <span class="period">/ project</span>
+        </div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li><i class="fas fa-check-circle"></i> Website lengkap (unlimited)</li>
+          <li><i class="fas fa-check-circle"></i> Desain eksklusif & custom</li>
+          <li><i class="fas fa-check-circle"></i> Database + backend</li>
+          <li><i class="fas fa-check-circle"></i> Admin panel</li>
+          <li><i class="fas fa-check-circle"></i> Revisi unlimited</li>
+          <li><i class="fas fa-check-circle"></i> SEO + optimasi performa</li>
+          <li><i class="fas fa-check-circle"></i> Support 30 hari</li>
+          <li><i class="fas fa-check-circle"></i> Deploy & hosting guide</li>
+        </ul>
+        <a href="#order" class="btn btn-outline" style="width:100%;justify-content:center;">
+          Pilih Premium
+        </a>
+      </div>
+
+    </div>
+
+    <p style="text-align:center;color:var(--muted);font-size:.85rem;margin-top:2rem;" data-aos="fade-up">
+      Harga dapat disesuaikan dengan kebutuhan. <a href="#contact" style="color:var(--cyan);text-decoration:none;">Konsultasi gratis →</a>
+    </p>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- =====================================================
+     ORDER FORM
+===================================================== -->
+<section id="order">
+  <div class="container">
+    <div class="order-grid">
+
+      <!-- Info -->
+      <div data-aos="fade-right">
+        <span class="section-label">Mulai Project</span>
+        <h2 class="section-title">Pesan <span class="grad-text">Website</span></h2>
+        <p class="order-desc">Isi form berikut dan tim PixelCraft akan menghubungi Anda dalam 1×24 jam untuk membahas kebutuhan project Anda.</p>
+
+        <ul class="order-features">
+          <li><i class="fas fa-shield-alt"></i><span>Konsultasi gratis sebelum memulai project</span></li>
+          <li><i class="fas fa-sync-alt"></i><span>Revisi hingga Anda puas dengan hasilnya</span></li>
+          <li><i class="fas fa-lock"></i><span>Source code menjadi milik Anda sepenuhnya</span></li>
+          <li><i class="fas fa-headset"></i><span>Support dan panduan setelah project selesai</span></li>
+          <li><i class="fas fa-bolt"></i><span>Pengerjaan cepat, komunikasi aktif setiap hari</span></li>
+        </ul>
+      </div>
+
+      <!-- Form -->
+      <div data-aos="fade-left" data-aos-delay="100">
+        <div class="order-form">
+          <h3 style="font-family:var(--font-head);font-size:1.2rem;margin-bottom:1.5rem;font-weight:700;">
+            <span class="grad-text">Form Pemesanan</span>
+          </h3>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nama Lengkap *</label>
+              <input type="text" placeholder="Nama kamu" id="f-name"/>
+            </div>
+            <div class="form-group">
+              <label>Email *</label>
+              <input type="email" placeholder="email@kamu.com" id="f-email"/>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Nomor WhatsApp</label>
+            <input type="tel" placeholder="08xx-xxxx-xxxx" id="f-wa"/>
+          </div>
+
+          <div class="form-group">
+            <label>Jenis Website *</label>
+            <select id="f-type">
+              <option value="" disabled selected>Pilih jenis website...</option>
+              <option>Landing Page Bisnis</option>
+              <option>Website UMKM</option>
+              <option>Website Portofolio</option>
+              <option>Toko Online</option>
+              <option>Website Informasi</option>
+              <option>Aplikasi Web</option>
+              <option>Bantuan Tugas Coding</option>
+              <option>Lainnya</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Deskripsi Project *</label>
+            <textarea placeholder="Ceritakan kebutuhan dan fitur yang diinginkan..." id="f-desc"></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Budget</label>
+              <select id="f-budget">
+                <option value="" disabled selected>Estimasi budget...</option>
+                <option>Rp 100.000 – 200.000</option>
+                <option>Rp 200.000 – 400.000</option>
+                <option>Rp 400.000 – 750.000</option>
+                <option>Rp 750.000 – 1.500.000</option>
+                <option>Rp 1.500.000+</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Deadline</label>
+              <input type="date" id="f-deadline"/>
+            </div>
+          </div>
+
+          <button class="form-submit ripple-wrap" id="submitBtn">
+            <i class="fas fa-paper-plane" style="margin-right:.5rem"></i>
+            Kirim Permintaan
+          </button>
+
+          <div id="form-msg" role="alert" aria-live="polite" style="display:none;margin-top:1rem;padding:.8rem 1rem;border-radius:10px;font-size:.88rem;font-weight:500;"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- =====================================================
+     CONTACT SECTION
+===================================================== -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner" data-aos="fade-up">
+      <span class="section-label">Hubungi Kami</span>
+      <h2 class="section-title" style="margin-bottom:.8rem">Siap <span class="grad-text">Berkolaborasi?</span></h2>
+      <p class="contact-sub">Jangan ragu untuk menghubungi kami. Kami siap membantu mewujudkan ide digital Anda menjadi kenyataan.</p>
+
+      <div class="contact-buttons">
+        <a href="https://wa.me/6283159644064?text=Halo PixelCraft, saya ingin konsultasi" target="_blank" class="contact-btn contact-btn-wa">
+          <i class="fab fa-whatsapp"></i>
+          Chat via WhatsApp
+        </a>
+        <a href="https://www.instagram.com/_trbn.wtf?igsh=ZjB6a3VjcWJydGhs" target="_blank" class="contact-btn contact-btn-ig">
+          <i class="fab fa-instagram"></i>
+          Follow Instagram PixelCraft
+        </a>
+      </div>
+
+      <div class="contact-info-grid">
+        <div class="contact-info-item">
+          <i class="fas fa-envelope" style="color:var(--cyan);"></i>
+          <div class="label">Email</div>
+          <div class="value">tarbanibani15@gmail.com</div>
+        </div>
+        <div class="contact-info-item">
+          <i class="fab fa-whatsapp" style="color:#25D366;"></i>
+          <div class="label">WhatsApp</div>
+          <div class="value">+62 831-5964-4064</div>
+        </div>
+        <div class="contact-info-item">
+          <i class="fas fa-map-marker-alt" style="color:#ec4899;"></i>
+          <div class="label">Lokasi</div>
+          <div class="value">Indonesia 🇮🇩</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     WHATSAPP FLOATING WIDGET
+===================================================== -->
+<div class="wa-widget" id="waWidget">
+  <div class="wa-bubble" id="waBubble">Butuh bantuan? 👋</div>
+  <a href="https://wa.me/6283159644064?text=Halo%20PixelCraft%2C%20saya%20lihat%20website%20dan%20mau%20tanya..." target="_blank" rel="noopener" class="wa-button" aria-label="Chat via WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+</div>
+
+<!-- Mobile Sticky CTA -->
+<div class="mobile-sticky-cta" id="mobileCta">
+  <a href="#order" class="mobile-cta-primary">
+    <i class="fas fa-paper-plane"></i> Pesan Sekarang
+  </a>
+  <a href="https://wa.me/6283159644064" target="_blank" class="mobile-cta-secondary">
+    <i class="fab fa-whatsapp"></i> WhatsApp
+  </a>
+</div>
+
+<!-- Social Proof Toast -->
+<div class="sp-toast" id="spToast">
+  <div class="sp-toast-icon">🔥</div>
+  <div class="sp-toast-text"><strong id="spToastName">Andi dari Bandung</strong> baru order Landing Page</div>
+</div>
+
+<!-- Exit Intent Modal -->
+<div class="exit-overlay" id="exitOverlay">
+  <div class="exit-modal">
+    <button class="exit-close" id="exitClose" aria-label="Tutup"><i class="fas fa-times"></i></button>
+    <div style="font-size:2.5rem;margin-bottom:.5rem;">💸</div>
+    <div class="exit-badge"><i class="fas fa-tag"></i> Diskon 10% — Hari Ini Saja!</div>
+    <h3 class="section-title">Tunggu dulu!</h3>
+    <p>Dapatkan diskon 10% untuk order project pertamamu. Penawaran ini berlaku hari ini saja.</p>
+    <a href="#order" class="btn btn-primary" style="width:100%;justify-content:center;" onclick="document.getElementById('exitOverlay').classList.remove('show')">
+      <i class="fas fa-paper-plane"></i> Klaim Diskon Sekarang
+    </a>
+    <p style="margin-top:1rem;font-size:.78rem;"><a href="#" onclick="document.getElementById('exitOverlay').classList.remove('show');return false;" style="color:var(--muted);text-decoration:none;">Tidak, terima kasih</a></p>
+  </div>
+</div>
+
+<!-- Gallery Lightbox -->
+<div class="lightbox-overlay" id="lightboxOverlay" role="dialog" aria-modal="true" aria-label="Gallery detail">
+  <div class="lightbox-inner" onclick="event.stopPropagation()">
+    <div class="lightbox-icon" id="lightboxIcon"></div>
+    <div class="lightbox-title" id="lightboxTitle"></div>
+    <div class="lightbox-desc" id="lightboxDesc"></div>
+    <button onclick="closeLightbox()" class="btn btn-outline" style="margin-top:1.5rem;width:100%;justify-content:center;">
+      Tutup
+    </button>
+  </div>
+</div>
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-copy">
+        © 2025 <span>PixelCraft</span>. Made with ❤️ in Indonesia.
+      </div>
+      <div class="footer-links">
+        <a href="#about">Tentang</a>
+        <a href="#services">Layanan</a>
+        <a href="#pricing">Harga</a>
+        <a href="#order">Order</a>
+      </div>
+      <div class="footer-socials">
+        <a href="https://wa.me/6283159644064" target="_blank" rel="noopener" class="footer-social"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://www.instagram.com/_trbn.wtf?igsh=ZjB6a3VjcWJydGhs" target="_blank" rel="noopener" class="footer-social"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button id="back-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+<!-- AOS -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+<script>
+/* =====================================================
+   INITIALIZATION
+===================================================== */
+document.addEventListener('DOMContentLoaded', () => {
+  initLoader();
+  initCursorGlow();
+  initNavbar();
+  initMobileNav();
+  initTyping();
+  initCounters();
+  initTestimonials();
+  initRipple();
+  initBackTop();
+  initFormSubmit();
+  initPortfolioFilter();
+  initWaWidget();
+  initSocialProofToast();
+  initExitIntent();
+  initLightbox();
+  AOS.init({ duration: 700, easing: 'ease-out-cubic', once: true, offset: 60 });
+});
+
+/* =====================================================
+   LOADER
+===================================================== */
+function skipLoader() {
+  const loader = document.getElementById('loader');
+  loader.classList.add('hide');
+  document.body.style.overflow = '';
+  sessionStorage.setItem('visited', 'true');
+}
+
+function initLoader() {
+  const loader = document.getElementById('loader');
+  if (sessionStorage.getItem('visited')) {
+    loader.style.display = 'none';
+    document.body.style.overflow = '';
+    return;
+  }
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => {
+    loader.classList.add('hide');
+    document.body.style.overflow = '';
+    sessionStorage.setItem('visited', 'true');
+  }, 1500);
+}
+
+/* =====================================================
+   CURSOR GLOW
+===================================================== */
+function initCursorGlow() {
+  const glow = document.getElementById('cursor-glow');
+  // Disable on touch devices
+  if (window.matchMedia('(pointer: coarse)').matches) {
+    glow.style.display = 'none';
+    return;
+  }
+  let ticking = false;
+  document.addEventListener('mousemove', (e) => {
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        glow.style.left = e.clientX + 'px';
+        glow.style.top  = e.clientY + 'px';
+        ticking = false;
+      });
+      ticking = true;
+    }
+  });
+}
+
+/* =====================================================
+   NAVBAR SCROLL
+===================================================== */
+function initNavbar() {
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+}
+
+/* =====================================================
+   MOBILE NAV (with focus trap)
+===================================================== */
+function initMobileNav() {
+  const burger = document.getElementById('navBurger');
+  const mobile = document.getElementById('navMobile');
+  burger.addEventListener('click', () => {
+    const open = mobile.classList.toggle('open');
+    burger.classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      trapFocus(mobile);
+      setTimeout(() => mobile.querySelector('a')?.focus(), 50);
+    }
+  });
+}
+
+function trapFocus(element) {
+  const focusable = element.querySelectorAll('a[href], button, input, textarea, select, [tabindex]:not([tabindex="-1"])');
+  if (!focusable.length) return;
+  const first = focusable[0];
+  const last  = focusable[focusable.length - 1];
+  element.addEventListener('keydown', function handler(e) {
+    if (e.key === 'Escape') { closeMobileNav(); return; }
+    if (e.key !== 'Tab') return;
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault(); last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault(); first.focus();
+    }
+  });
+}
+function closeMobileNav() {
+  document.getElementById('navMobile').classList.remove('open');
+  document.getElementById('navBurger').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* =====================================================
+   TYPING ANIMATION
+===================================================== */
+function initTyping() {
+  const phrases = [
+    'Jasa Pembuatan Website Profesional',
+    'Landing Page yang Mengkonversi',
+    'Bantuan Tugas Coding Siap Membantu',
+    'Website UMKM Modern & Terjangkau',
+    'Desain UI yang Memukau 🎨',
+  ];
+  const el = document.getElementById('typed-text');
+  let pi = 0, ci = 0, deleting = false;
+  const speed = { type: 68, delete: 34, pause: 1800 };
+
+  function type() {
+    const phrase = phrases[pi];
+    if (!deleting) {
+      el.textContent = phrase.slice(0, ++ci);
+      if (ci === phrase.length) {
+        deleting = true;
+        setTimeout(type, speed.pause);
+        return;
+      }
+    } else {
+      el.textContent = phrase.slice(0, --ci);
+      if (ci === 0) {
+        deleting = false;
+        pi = (pi + 1) % phrases.length;
+      }
+    }
+    setTimeout(type, deleting ? speed.delete : speed.type);
+  }
+  setTimeout(type, 800);
+}
+
+/* =====================================================
+   COUNTER ANIMATION
+===================================================== */
+function initCounters() {
+  const counters = document.querySelectorAll('[data-count]');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      obs.unobserve(entry.target);
+      const target = +entry.target.dataset.count;
+      const suffix = entry.target.dataset.suffix || '+';
+      let current = 0;
+      const step = target / 60;
+      const timer = setInterval(() => {
+        current = Math.min(current + step, target);
+        entry.target.textContent = Math.floor(current) + suffix;
+        if (current >= target) clearInterval(timer);
+      }, 24);
+    });
+  }, { threshold: .5 });
+  counters.forEach(c => obs.observe(c));
+}
+
+/* =====================================================
+   TESTIMONIAL SLIDER
+===================================================== */
+function initTestimonials() {
+  const track    = document.getElementById('testiTrack');
+  const dotsWrap = document.getElementById('testiDots');
+  const prevBtn  = document.getElementById('testiPrev');
+  const nextBtn  = document.getElementById('testiNext');
+  const cards    = track.querySelectorAll('.testi-card');
+  let current    = 0;
+
+  function getVisible() {
+    return window.innerWidth < 700 ? 1 : window.innerWidth < 1000 ? 2 : 3;
+  }
+
+  let total = Math.ceil(cards.length / getVisible());
+
+  // Build dots
+  function buildDots() {
+    dotsWrap.innerHTML = '';
+    total = Math.ceil(cards.length / getVisible());
+    for (let i = 0; i < total; i++) {
+      const d = document.createElement('div');
+      d.className = 'testi-dot' + (i === current ? ' active' : '');
+      d.addEventListener('click', () => goTo(i));
+      dotsWrap.appendChild(d);
+    }
+  }
+
+  function goTo(index) {
+    current = Math.max(0, Math.min(index, total - 1));
+    const v = getVisible();
+    const pct = (100 / v) * current;
+    track.style.transform = `translateX(-${pct}%)`;
+    buildDots();
+  }
+
+  // Set card widths
+  function layout() {
+    const v = getVisible();
+    cards.forEach(c => {
+      c.style.width = `calc(${100 / v}% - 1.5rem)`;
+      c.style.minWidth = `calc(${100 / v}% - 1.5rem)`;
+    });
+    buildDots();
+    goTo(current);
+  }
+
+  prevBtn.addEventListener('click', () => goTo(current - 1));
+  nextBtn.addEventListener('click', () => goTo(current + 1));
+
+  // Auto-advance with pause on hover
+  let autoPlay = setInterval(() => goTo((current + 1) % total), 5000);
+  track.parentElement.addEventListener('mouseenter', () => clearInterval(autoPlay));
+  track.parentElement.addEventListener('mouseleave', () => {
+    autoPlay = setInterval(() => goTo((current + 1) % total), 5000);
+  });
+
+  layout();
+  window.addEventListener('resize', layout, { passive: true });
+}
+
+/* =====================================================
+   RIPPLE EFFECT
+===================================================== */
+function initRipple() {
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.ripple-wrap');
+    if (!btn) return;
+    const r = document.createElement('span');
+    r.className = 'ripple';
+    const rect = btn.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    r.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - rect.left - size/2}px;top:${e.clientY - rect.top - size/2}px`;
+    btn.appendChild(r);
+    r.addEventListener('animationend', () => r.remove());
+  });
+}
+
+/* =====================================================
+   BACK TO TOP
+===================================================== */
+function initBackTop() {
+  const btn = document.getElementById('back-top');
+  window.addEventListener('scroll', () => {
+    btn.classList.toggle('show', window.scrollY > 500);
+  }, { passive: true });
+  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+}
+
+/* =====================================================
+   FORM SUBMIT (with secure autosave)
+===================================================== */
+function initFormSubmit() {
+  const btn = document.getElementById('submitBtn');
+  const msg = document.getElementById('form-msg');
+  const EXPIRY_MS = 24 * 60 * 60 * 1000; // 24 jam
+
+  // Autosave: restore saved values from sessionStorage with expiry
+  const fields = ['f-name','f-email','f-wa','f-type','f-desc','f-budget'];
+  fields.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    try {
+      const raw = sessionStorage.getItem('pc_form_' + id);
+      if (raw) {
+        const data = JSON.parse(raw);
+        if (Date.now() - data.ts < EXPIRY_MS) {
+          el.value = data.v;
+        } else {
+          sessionStorage.removeItem('pc_form_' + id);
+        }
+      }
+    } catch(e) {
+      sessionStorage.removeItem('pc_form_' + id);
+    }
+    el.addEventListener('input', () => {
+      sessionStorage.setItem('pc_form_' + id, JSON.stringify({ v: el.value, ts: Date.now() }));
+    });
+  });
+
+  function clearAutosave() {
+    fields.forEach(id => sessionStorage.removeItem('pc_form_' + id));
+  }
+
+  btn.addEventListener('click', () => {
+    const name     = document.getElementById('f-name').value.trim();
+    const email    = document.getElementById('f-email').value.trim();
+    const wa       = document.getElementById('f-wa').value.trim();
+    const type     = document.getElementById('f-type').value;
+    const desc     = document.getElementById('f-desc').value.trim();
+    const budget   = document.getElementById('f-budget').value;
+    const deadline = document.getElementById('f-deadline').value;
+
+    if (!name || !email || !type || !desc) {
+      showMsg('<i class="fas fa-exclamation-triangle" style="margin-right:.4rem"></i> Mohon isi semua field yang wajib diisi.', '#f59e0b', 'rgba(245,158,11,.1)');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showMsg('<i class="fas fa-exclamation-triangle" style="margin-right:.4rem"></i> Format email tidak valid.', '#f59e0b', 'rgba(245,158,11,.1)');
+      return;
+    }
+
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin" style="margin-right:.5rem"></i> Mengarahkan ke WhatsApp...';
+    btn.disabled = true;
+
+    // Susun pesan WA
+    let pesan = `Halo PixelCraft! 👋 Saya ingin memesan website.\n\n`;
+    pesan += `*Nama:* ${name}\n`;
+    pesan += `*Email:* ${email}\n`;
+    if (wa) pesan += `*WhatsApp:* ${wa}\n`;
+    pesan += `*Jenis Website:* ${type}\n`;
+    if (budget) pesan += `*Budget:* ${budget}\n`;
+    if (deadline) pesan += `*Deadline:* ${deadline}\n`;
+    pesan += `\n*Deskripsi Project:*\n${desc}`;
+
+    clearAutosave();
+
+    setTimeout(() => {
+      const waUrl = `https://wa.me/6283159644064?text=${encodeURIComponent(pesan)}`;
+      window.open(waUrl, '_blank');
+      btn.innerHTML = '<i class="fas fa-check" style="margin-right:.5rem"></i> Dialihkan ke WhatsApp!';
+      showMsg('<i class="fas fa-check-circle" style="margin-right:.4rem"></i> Silakan lanjutkan di WhatsApp yang terbuka 🚀', '#34d399', 'rgba(52,211,153,.1)');
+      setTimeout(() => {
+        btn.innerHTML = '<i class="fas fa-paper-plane" style="margin-right:.5rem"></i> Kirim Permintaan';
+        btn.disabled = false;
+      }, 4000);
+    }, 800);
+  });
+
+  function showMsg(html, color, bg) {
+    msg.style.display = 'block';
+    msg.style.color = color;
+    msg.style.background = bg;
+    msg.style.border = `1px solid ${color}30`;
+    msg.innerHTML = html;
+  }
+}
+
+/* =====================================================
+   SMOOTH SCROLL for anchor links
+===================================================== */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', (e) => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (!target) return;
+    e.preventDefault();
+    const offset = 80;
+    const top = target.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top, behavior: 'smooth' });
+  });
+});
+
+/* =====================================================
+   ACTIVE NAV LINK on scroll
+===================================================== */
+(function() {
+  const sections = document.querySelectorAll('section[id]');
+  const links    = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    links.forEach(a => {
+      a.classList.remove('active');
+      if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+    });
+  }, { passive: true });
+})();
+
+/* =====================================================
+   PORTFOLIO FILTER
+===================================================== */
+function initPortfolioFilter() {
+  const btns  = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.project-card[data-category]');
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      cards.forEach(card => {
+        const cats = card.dataset.category || '';
+        if (filter === 'all' || cats.includes(filter)) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+}
+
+/* =====================================================
+   WHATSAPP WIDGET
+===================================================== */
+function initWaWidget() {
+  const widget = document.getElementById('waWidget');
+  const bubble = document.getElementById('waBubble');
+  if (!widget) return;
+
+  // Check if previously dismissed this session
+  if (sessionStorage.getItem('wa_bubble_dismissed')) {
+    if (bubble) bubble.style.display = 'none';
+  }
+
+  // Show after 20s — after toast has had time to appear and disappear
+  setTimeout(() => {
+    const toast = document.getElementById('spToast');
+    const toastShowing = toast?.classList.contains('show');
+    if (!toastShowing) {
+      widget.classList.add('visible');
+    } else {
+      setTimeout(() => widget.classList.add('visible'), 5000);
+    }
+  }, 20000);
+
+  if (bubble) {
+    bubble.addEventListener('click', () => {
+      bubble.style.display = 'none';
+      sessionStorage.setItem('wa_bubble_dismissed', 'true');
+    });
+  }
+}
+
+/* =====================================================
+   SOCIAL PROOF TOAST
+===================================================== */
+function initSocialProofToast() {
+  const toasts = [
+    { name: 'Andi dari Bandung', action: 'order Landing Page' },
+    { name: 'Siti dari Surabaya', action: 'order Website UMKM' },
+    { name: 'Budi dari Jakarta', action: 'order Website Portofolio' },
+    { name: 'Dewi dari Yogyakarta', action: 'order Toko Online' },
+  ];
+  const toast  = document.getElementById('spToast');
+  const nameEl = document.getElementById('spToastName');
+  if (!toast) return;
+
+  let idx = 0;
+  function showToast() {
+    const t = toasts[idx % toasts.length];
+    nameEl.textContent = t.name;
+    toast.querySelector('.sp-toast-text').innerHTML =
+      `<strong>${t.name}</strong> baru ${t.action}`;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4000);
+    idx++;
+  }
+
+  function scheduleNext() {
+    const delay = 15000 + Math.random() * 10000; // 15–25s random
+    setTimeout(() => { showToast(); scheduleNext(); }, delay);
+  }
+
+  setTimeout(() => { showToast(); scheduleNext(); }, 12000);
+}
+
+/* =====================================================
+   EXIT INTENT
+===================================================== */
+function initExitIntent() {
+  const overlay = document.getElementById('exitOverlay');
+  const closeBtn = document.getElementById('exitClose');
+  if (!overlay || sessionStorage.getItem('exitShown')) return;
+
+  document.addEventListener('mouseleave', (e) => {
+    if (e.clientY <= 0) {
+      overlay.classList.add('show');
+      sessionStorage.setItem('exitShown', 'true');
+    }
+  });
+
+  closeBtn.addEventListener('click', () => overlay.classList.remove('show'));
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) overlay.classList.remove('show');
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && overlay.classList.contains('show')) {
+      overlay.classList.remove('show');
+    }
+  });
+}
+
+/* =====================================================
+   GALLERY LIGHTBOX
+===================================================== */
+function initLightbox() {
+  const overlay   = document.getElementById('lightboxOverlay');
+  const titleEl   = document.getElementById('lightboxTitle');
+  const descEl    = document.getElementById('lightboxDesc');
+  const iconEl    = document.getElementById('lightboxIcon');
+  if (!overlay) return;
+
+  let lastFocus = null;
+
+  const galleryData = [
+    { title: 'Dashboard Modern',      desc: 'Tampilan dashboard yang clean dan modern dengan data visualisasi real-time.',       icon: '🖥️' },
+    { title: 'Mobile Responsive',     desc: 'Design yang optimal di semua ukuran layar, dari mobile hingga desktop.',            icon: '📱' },
+    { title: 'E-Commerce Platform',   desc: 'Platform toko online lengkap dengan keranjang belanja dan payment gateway.',        icon: '🛒' },
+    { title: 'Landing Page',          desc: 'Landing page berkonversi tinggi dengan CTA yang efektif dan desain menarik.',       icon: '✨' },
+    { title: 'Portofolio Personal',   desc: 'Website portofolio profesional untuk menampilkan karya dan pengalaman kerja.',      icon: '👤' },
+  ];
+
+  function openLightbox(data, trigger) {
+    lastFocus = trigger || document.activeElement;
+    iconEl.textContent  = data.icon || '';
+    titleEl.textContent = data.title;
+    descEl.textContent  = data.desc;
+    overlay.classList.add('show');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    // Focus the inner panel
+    const inner = overlay.querySelector('.lightbox-inner');
+    if (inner) { inner.setAttribute('tabindex', '-1'); inner.focus(); }
+  }
+
+  window.closeLightbox = function() {
+    overlay.classList.remove('show');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  };
+
+  document.querySelectorAll('.gallery-item').forEach((item, i) => {
+    item.style.cursor = 'pointer';
+    item.addEventListener('click', () => openLightbox(galleryData[i] || galleryData[0], item));
+    item.setAttribute('role', 'button');
+    item.setAttribute('tabindex', '0');
+    item.setAttribute('aria-label', 'Lihat detail ' + (galleryData[i]?.title || ''));
+    item.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); item.click(); }
+    });
+  });
+
+  document.querySelectorAll('.view-detail-btn').forEach(btn => {
+    btn.style.cursor = 'pointer';
+    btn.closest('.project-card').style.cursor = 'pointer';
+    btn.addEventListener('click', () => {
+      iconEl.innerHTML = `<i class="fas ${btn.dataset.icon}" style="background:var(--grad-main);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;"></i>`;
+      titleEl.textContent = btn.dataset.title;
+      descEl.textContent  = btn.dataset.desc;
+      openLightbox({ title: btn.dataset.title, desc: btn.dataset.desc, icon: null }, btn);
+    });
+  });
+
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) window.closeLightbox();
+  });
+  overlay.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') window.closeLightbox();
+  });
+}
+
+/* =====================================================
+   KEYBOARD NAVIGATION — disable cursor glow
+===================================================== */
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Tab') {
+    const g = document.getElementById('cursor-glow');
+    if (g) g.style.opacity = '0';
+  }
+});
+document.addEventListener('mousemove', () => {
+  const g = document.getElementById('cursor-glow');
+  if (g) g.style.opacity = '1';
+});
+
+</script>
+</body>
+</html>
